@@ -1,461 +1,386 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>MJ FORM · Ateliers et formations IA à Sète, Bassin de Thau</title>
-    <meta
-      name="description"
-      content="Ateliers concrets à l’intelligence artificielle pour commerçants, artisans, indépendants et dirigeants de TPE/PME à Sète. Petits groupes, sans jargon, en présentiel ou en ligne. Prochain atelier le 4 décembre 2026."
-    />
-    <link rel="canonical" href="%SITE_URL%/" />
-    <meta name="theme-color" content="#fff3e7" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="MJ FORM" />
-    <meta property="og:title" content="MJ FORM · L’IA sans jargon, pour gagner des heures chaque semaine" />
-    <meta
-      property="og:description"
-      content="Ateliers et formations IA en petit groupe à Sète pour commerçants et dirigeants du Bassin de Thau."
-    />
-    <meta property="og:url" content="%SITE_URL%/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- @include head-anim -->
-    <script type="module" src="/src/site/main.ts"></script>
-  </head>
-  <body data-page="accueil">
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <!-- @include header -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ FORM — Ateliers IA</title>
+<meta name="description" content="MJ FORM — ateliers IA concrets à Sète pour commerçants et entrepreneurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, direct, rassurant — un commerçant parle à un commerçant
+   IDEA: la structure Eductix (grille claire, cartes arrondies, blocs pleins) passée à une charte bleu et blanc contrastée
+   PICTURE: mosaïque de photos de commerçants dans le hero, cartes qui basculent en 3D au survol
+   COLOUR and TYPE: blanc #FFFFFF, bleu nuit #0A1F5C, bleu vif #1746D6, bleu glacier #EAF0FF, encre #0B1220 — Poppins + Inter
+   LAYOUT: sections pleine largeur, contenu 1240px, empilé sous 760px */
+:root{color-scheme:light;--bg:#FFFFFF;--bg2:#EAF0FF;--card:#F7F9FF;--ink:#0B1220;--mut:#3D4760;--bd:#0A1F5C;--bd2:#1746D6;--be:#CFDCFF;--line:rgba(10,31,92,.13);--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.ps{font-family:Poppins,Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance;color:var(--bd)}
+h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:20px;color:var(--ink)}
+p{margin:0}img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(56px,8vw,110px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bd2);color:#fff;padding:13px 22px;border-radius:999px;font-weight:500;font-size:15px;min-height:46px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--bd);transform:translateY(-2px)}.btn svg{width:16px;height:16px;transition:transform .25s}.btn:hover svg{transform:rotate(45deg)}
+.btn.lt{background:#fff;color:var(--bd)}
+:focus-visible{outline:3px solid var(--bd2);outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:44px}.head p{max-width:330px;color:var(--mut);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(-16deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
 
-    <main id="contenu">
-      <!-- ============ HERO ============ -->
-      <section class="hero" aria-labelledby="hero-title" data-hero>
-        <div class="hero-frame" data-hero-frame>
-          <div class="hero-texture" aria-hidden="true"></div>
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font:600 24px/1 Poppins,sans-serif;color:var(--ink);letter-spacing:-.03em}.logo i{font-style:normal;color:var(--bd2)}.logo span{color:var(--bd);font-weight:500;margin-left:6px}
+.links{display:flex;gap:30px;font-size:15px}.links a{position:relative;padding:6px 0}.links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--bd2);transition:width .3s}.links a:hover::after{width:100%}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:var(--ink);margin:4px auto}
+@media(max-width:820px){.links{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:8px max(4vw,16px) 20px;border-bottom:1px solid var(--line);display:none}.links.op{display:flex}.links a{padding:12px 0}.nav .btn{display:none}.burger{display:block}}
+</style>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top">MJ<i>.</i><span>FORM</span></a>
+  <div class="links" id="links"><a href="#ateliers">Ateliers</a><a href="#methode">Méthode</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="#reserver">Réserver ma place <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
 
-          <div class="hero-collage" aria-hidden="true" data-collage>
-            <figure class="piece piece-a" data-depth="0.6">
-              <img src="/paper/mint-a.svg" alt="" width="520" height="380" />
-              <span class="tape tape-tl"></span>
-              <span class="piece-label">Rédaction</span>
-              <span class="piece-sub">publications, fiches produit, newsletters</span>
-            </figure>
+<style>
+.hero{position:relative;padding:48px 0 70px;background:
+ radial-gradient(60% 55% at 70% 20%,rgba(23,70,214,.12),transparent 70%),
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/96px 96px,
+ linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/96px 96px,var(--bg)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:stretch}
+.hl{display:flex;flex-direction:column;gap:26px;padding-top:28px}
+.hl h1{font-size:clamp(40px,5.6vw,68px);color:var(--bd)}
+.hl>p{font-size:17px;color:var(--mut);max-width:440px}
+.hcard{margin-top:auto;max-width:400px;background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:var(--r);padding:16px 18px 20px;box-shadow:0 20px 50px -30px rgba(10,31,92,.35)}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 16px 5px 5px;font-size:14px;font-weight:500;margin-bottom:14px}
+.pill b{width:30px;height:30px;border-radius:50%;background:var(--bd2);display:grid;place-items:center}.pill svg{width:14px;fill:#fff}
+.hcard p{font-size:14.5px;color:var(--mut)}
+.mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px 170px;gap:14px;perspective:1100px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 22px 40px -28px rgba(37,35,38,.5)}
+.mos .tile{animation:pop .9s cubic-bezier(.2,.7,.2,1) backwards}.t2{animation-delay:.1s!important}.t3{animation-delay:.2s!important}.t4{animation-delay:.3s!important}.t5{animation-delay:.4s!important}
+.t1{grid-row:1/3}.t2{grid-column:2}.t3{grid-row:3}.t4{grid-row:3/5;grid-column:2}.t5{grid-row:4}
+.t2 .cap{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:500;font-size:16px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.t3{background:var(--bd2);color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.t3 .tg{display:flex;justify-content:space-between;align-items:center}.t3 .chips{display:flex}.t3 .chips span{width:30px;height:30px;border-radius:50%;border:2px solid var(--bd2);margin-left:-8px;display:grid;place-items:center;font:600 11px Poppins;background:var(--be);color:var(--bd)}.t3 .chips span:first-child{margin-left:0}
+.t3 em{font-style:normal;background:#fff;color:var(--bd);border-radius:999px;font-size:12px;padding:3px 12px;font-weight:600}
+.t3 p{font-size:14.5px;line-height:1.45}
+.t5{background:var(--bd);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.t5 .ps{color:#fff;font-size:44px}.t5 p{font-size:14px;color:rgba(255,255,255,.78)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.hcard{margin-top:6px}}
+@media(max-width:520px){.mos{grid-template-rows:170px 130px 140px 150px;gap:10px}.t5 .ps{font-size:34px}.t3 p{font-size:13px}}
+</style>
+<header class="hero" id="top"><div class="wrap hg">
+  <div class="hl">
+    <h1 class="rv">Maîtrisez l'IA qui fait gagner du temps à votre commerce</h1>
+    <p class="rv">Des ateliers concrets à Sète pour commerçants et entrepreneurs. Vous repartez avec des outils qui travaillent pour vous dès le lendemain.</p>
+    <div class="rv"><a class="btn" href="#ateliers">Voir les ateliers <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+    <div class="hcard rv">
+      <div class="pill"><b><svg viewBox="0 0 16 16"><path d="M8 1l1.8 4.6L15 6l-4 3.3L12.2 15 8 12.2 3.8 15 5 9.3 1 6l5.2-.4z"/></svg></b>Zéro jargon, que du concret</div>
+      <p>Petits groupes, sur vos propres cas : posts, devis, mails clients, fiches produits.</p>
+    </div>
+  </div>
+  <div class="mos" id="mos">
+    <div class="tile t1 tilt"><img src="img/hero1.jpg" alt="Commerçante souriante dans sa boutique"></div>
+    <div class="tile t2 tilt"><img src="img/atelier.jpg" alt="Participant en atelier sur ordinateur"><span class="cap">Ateliers en présentiel</span></div>
+    <div class="tile t3 tilt"><div class="tg"><div class="chips"><span>AI</span><span>✦</span><span>MJ</span></div><em>Nouveau</em></div><p>« Ce que vous apprenez le vendredi soir, vous l'utilisez le lundi matin. »</p></div>
+    <div class="tile t4 tilt"><img src="img/hero3.jpg" alt="Commerçant dans son magasin"></div>
+    <div class="tile t5 tilt"><span class="ps">49 €</span><p>L'atelier découverte, en soirée à Sète.</p></div>
+  </div>
+</div></header>
 
-            <figure class="piece piece-b" data-depth="1.1">
-              <img src="/paper/marigold-b.svg" alt="" width="260" height="260" />
-              <span class="piece-note">Vos e-mails,<br />vos devis,<br />vos posts…</span>
-            </figure>
+<style>
+.tools{padding:20px 0 10px;text-align:center}
+.tools p{font-size:15px;color:var(--mut);margin-bottom:26px}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:64px;width:max-content;animation:mq 32s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:10px;font:600 22px Poppins,sans-serif;color:var(--bd);white-space:nowrap;opacity:.85}
+.mq span::before{content:"";width:22px;height:22px;border-radius:7px;background:conic-gradient(from 45deg,var(--bd),var(--bd2),var(--be),var(--bd))}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section class="tools"><div class="wrap">
+  <p>Les outils que vous allez prendre en main</p>
+  <div class="mq"><div id="mq"></div></div>
+</div></section>
 
-            <figure class="piece piece-c" data-depth="0.8">
-              <img src="/paper/periwinkle-a.svg" alt="" width="420" height="300" />
-              <div class="chat-card">
-                <p class="chat-q">Écris une publication pour mes promotions de décembre.</p>
-                <div class="chat-a">
-                  <span class="chat-avatar"></span>
-                  <span class="chat-lines"><i></i><i></i><i></i></span>
-                </div>
-              </div>
-            </figure>
+<style>
+.ig{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.il{display:flex;flex-direction:column;gap:22px}.il p{color:var(--mut);max-width:400px}
+.ir{position:relative;background:var(--bd);border-radius:24px;height:440px;overflow:visible}
+.ir .ph{position:absolute;inset:0;border-radius:24px;overflow:hidden}.ir .ph img{object-position:center 30%}
+.ir .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,31,92,.55))}
+.fl{position:absolute;background:#fff;border-radius:14px;box-shadow:0 20px 40px -18px rgba(37,35,38,.45);padding:12px 16px;font-size:13.5px}
+.fl1{left:-34px;top:46%;width:220px}.fl1 strong{display:block;font:600 15px Poppins;color:var(--bd);margin-bottom:4px}
+.fl1 div{display:flex;justify-content:space-between;color:var(--mut);padding:3px 0;border-top:1px solid var(--line)}
+.chipz{position:absolute;right:26px;top:36px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chipz span{background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.chipz span:nth-child(2){transform:rotate(-6deg) translateX(-10px)}
+@media(max-width:900px){.ig{grid-template-columns:1fr}.fl1{left:12px;top:auto;bottom:16px}}
+</style>
+<section class="band" id="apropos"><div class="wrap ig">
+  <div class="il">
+    <h2 class="rv">Une formation pensée pour le terrain</h2>
+    <p class="rv">MJ FORM est la branche formation de MJ AGENCY, l'agence web sétoise. On forme les dirigeants qui n'ont ni le temps ni l'envie de devenir experts : juste d'aller plus vite, avec les bons outils.</p>
+    <div class="rv"><a class="btn" href="#ateliers">Découvrir les ateliers <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+  </div>
+  <div class="ir rv">
+    <div class="ph"><img src="img/intro.jpg" alt="Boulanger dans sa boutique"></div>
+    <div class="fl fl1"><strong>Prochains créneaux</strong><div><span>Vendredi</span><b>soirée</b></div><div><span>Lundi</span><b>dès 19 h</b></div></div>
+    <div class="chipz"><span>Réseaux sociaux</span><span>Rédaction</span><span>Automatisation</span></div>
+  </div>
+</div></section>
 
-            <figure class="piece piece-d" data-depth="1.3">
-              <img src="/paper/sky-a.svg" alt="" width="480" height="320" />
-              <span class="tape tape-tr"></span>
-              <span class="piece-label">Organisation</span>
-              <span class="piece-sub">planning, tâches, réponses clients</span>
-            </figure>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st{text-align:center;padding:34px 12px;position:relative}.st+.st::before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:var(--line)}
+.st .ps{font-size:clamp(40px,5vw,62px);color:var(--bd)}.st p{font-size:14px;color:var(--mut);margin-top:4px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.st:nth-child(3)::before{display:none}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<section class="wrap"><div class="stats">
+  <div class="st"><span class="ps"><span data-n="49">0</span> €</span><p>L'atelier découverte</p></div>
+  <div class="st"><span class="ps" data-n="3">0</span><p>Niveaux d'ateliers</p></div>
+  <div class="st"><span class="ps" data-n="2">0</span><p>Créneaux par semaine</p></div>
+  <div class="st"><span class="ps">0</span><p>Jargon technique</p></div>
+</div></section>
 
-            <figure class="piece piece-e" data-depth="0.4">
-              <img src="/paper/white-a.svg" alt="" width="380" height="460" />
-              <span class="piece-check"><i></i>Devis</span>
-              <span class="piece-check"><i></i>Réseaux sociaux</span>
-              <span class="piece-check"><i></i>E-mails</span>
-            </figure>
+<style>
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1200px}
+.cc{background:linear-gradient(180deg,#fff,var(--card));border:1px solid rgba(255,255,255,.9);border-radius:var(--r);padding:26px 24px 30px;min-height:290px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 24px 50px -40px rgba(10,31,92,.5)}
+.ic{width:48px;height:48px;border-radius:50%;background:var(--bd2);display:grid;place-items:center;margin-bottom:auto}.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8}
+.lvl{font-size:12.5px;font-weight:600;color:var(--bd2);margin:44px 0 8px}
+.cc p{font-size:14.5px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}.cc{min-height:0}.lvl{margin-top:28px}}
+</style>
+<section class="band" id="ateliers"><div class="wrap">
+  <div class="head"><h2 class="rv">Des ateliers pour chaque étape</h2><p class="rv">Commencez par les bases, puis allez aussi loin que votre activité le demande.</p></div>
+  <div class="cg" id="cg"></div>
+</div></section>
 
-            <img class="piece piece-strip" src="/paper/strip-marigold.svg" alt="" width="560" height="80" data-depth="1.6" />
-          </div>
+<style>
+.pg{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:18px}
+.pj .im{height:300px;border-radius:var(--r);overflow:hidden}.pj .im img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pj:hover .im img{transform:scale(1.06)}
+.pj .tx{background:var(--bg2);border-radius:var(--r);padding:16px 20px 20px;margin-top:8px}
+.pj small{font-size:12.5px;color:var(--mut)}.pj h3{font-size:clamp(17px,1.7vw,21px);margin-top:6px;color:var(--bd)}
+@media(max-width:860px){.pg{grid-template-columns:1fr}.pj .im{height:240px}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 class="rv">Ce que vous mettrez en place</h2><p class="rv">Des cas pratiques tirés du quotidien des commerces du bassin de Thau.</p></div>
+  <div class="pg" id="pg"></div>
+</div></section>
 
-          <div class="container hero-content">
-            <p class="eyebrow hero-in"><span class="dot-live"></span>Sète · Bassin de Thau</p>
-            <h1 class="hero-title" id="hero-title" data-split>
-              Des ateliers IA à Sète pour gagner <em>des heures</em> chaque semaine.
-            </h1>
-            <p class="hero-lead hero-in">
-              Des ateliers concrets, en petit groupe, pour les commerçants, artisans, indépendants et dirigeants de
-              TPE/PME. Vous repartez avec des outils et des méthodes applicables dès le lendemain.
-            </p>
-            <div class="hero-actions hero-in">
-              <a class="btn btn-pill btn-lg" href="#agenda" data-magnetic>Réserver le 4 décembre</a>
-              <a class="btn btn-ghost btn-lg" href="#ateliers" data-magnetic>Voir les ateliers</a>
-            </div>
-          </div>
+<style>
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch}
+.wimg{border-radius:24px;overflow:hidden;min-height:500px}
+.acc{border-bottom:1px solid var(--line)}
+.acc button{all:unset;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font:500 clamp(18px,1.8vw,22px) Poppins,sans-serif;color:var(--ink);min-height:44px}
+.acc button:focus-visible{outline:3px solid var(--bd2)}
+.acc button i{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--bd2);transition:transform .3s}
+.acc.op button i{transform:rotate(180deg)}
+.acc .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.acc.op .bd{grid-template-rows:1fr}
+.acc .bd p{overflow:hidden;color:var(--mut);font-size:15px;max-width:440px}.acc.op .bd p{padding-bottom:20px}
+@media(max-width:860px){.wg{grid-template-columns:1fr}.wimg{min-height:320px}}
+</style>
+<section class="band" id="methode" style="padding-top:0"><div class="wrap wg">
+  <div class="wimg rv"><img src="img/why.jpg" alt="Accompagnement individuel sur ordinateur"></div>
+  <div><h2 class="rv" style="margin:18px 0 26px">Pensé pour les commerçants, orienté résultats</h2><div id="acc"></div></div>
+</div></section>
 
-          <a class="hero-ticket" href="#agenda" data-tilt>
-            <span class="ticket-date"><b>04</b>déc.</span>
-            <span class="ticket-body">
-              <span class="ticket-kicker">Prochain atelier</span>
-              <span class="ticket-title">Spécial fêtes · en soirée</span>
-              <span class="ticket-meta">Sète · 49&nbsp;€</span>
-            </span>
-          </a>
+<style>
+.sk{background:var(--bg2);text-align:center}
+.sk>.wrap>p{color:var(--mut);max-width:470px;margin:18px auto 50px;font-size:15px}
+.sg{display:grid;grid-template-columns:1fr 40px 1fr;gap:0 30px;text-align:center}
+.sg h3{font-size:clamp(18px,2vw,23px);font-weight:500;margin-bottom:18px}
+.sl{display:flex;flex-direction:column;gap:12px}
+.sl div{border-radius:12px;padding:14px 18px;font-size:15px;font-weight:500;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.sl.dk div{background:var(--bd2);color:#fff}
+.tl{position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding-top:52px}
+.tl::before{content:"";position:absolute;top:52px;bottom:0;width:1px;background:linear-gradient(transparent,var(--bd) 15%,var(--bd) 85%,transparent)}
+.tl span{width:9px;height:9px;border-radius:50%;background:var(--bd);position:relative}
+@media(max-width:760px){.sg{grid-template-columns:1fr;gap:34px}.tl{display:none}}
+</style>
+<section class="band sk"><div class="wrap">
+  <h2 class="rv">Des compétences qui changent votre semaine</h2>
+  <p class="rv">Chaque atelier mélange un peu de méthode et beaucoup de pratique, sur votre propre activité.</p>
+  <div class="sg">
+    <div><h3>Ce que vous apprenez</h3><div class="sl" id="sl1"></div></div>
+    <div class="tl" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div><h3>Ce que vous gagnez</h3><div class="sl dk" id="sl2"></div></div>
+  </div>
+</div></section>
 
-          <p class="scroll-cue hero-in" aria-hidden="true"><span></span>Défiler</p>
-        </div>
-      </section>
+<style>
+.dg{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.dl{display:flex;flex-direction:column;gap:22px}.dl p{color:var(--mut);max-width:320px}
+.dc{background:var(--bd);color:#fff;border-radius:24px;padding:clamp(24px,3vw,34px);overflow:hidden}
+.sw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.sw::-webkit-scrollbar{display:none}
+.sw article{flex:0 0 100%;scroll-snap-align:start}
+.sw .q{font:500 clamp(22px,2.6vw,30px)/1.2 Poppins,sans-serif}.sw .d{color:rgba(255,255,255,.78);margin:12px 0 26px;font-size:15px;max-width:520px}
+.sw .who{display:flex;gap:18px;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
+.sw .who .im{width:120px;height:110px;border-radius:14px;overflow:hidden;flex:none;background:var(--bd2);display:grid;place-items:center;font:600 46px Poppins;color:rgba(255,255,255,.9)}
+.sw .who b{display:block;font:500 18px Poppins}.sw .who small{color:rgba(255,255,255,.7)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);padding:0;transition:width .3s}
+.dots button.on{background:#fff;width:22px;border-radius:5px}
+@media(max-width:860px){.dg{grid-template-columns:1fr}.sw .who .im{width:84px;height:84px;font-size:32px}}
+</style>
+<section class="band"><div class="wrap dg">
+  <div class="dl"><h2 class="rv">Comment se passe un atelier</h2><p class="rv">Trois temps, une soirée, et des outils prêts à l'emploi en repartant.</p>
+    <div class="rv"><a class="btn" href="#reserver">Réserver ma place <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+  <div class="dc rv"><div class="sw" id="sw" tabindex="0" aria-label="Étapes de l'atelier"></div><div class="dots" id="dots"></div></div>
+</div></section>
 
-      <!-- ============ BANDEAU ============ -->
-      <div class="ribbon" aria-hidden="true">
-        <div class="ribbon-track" data-ribbon>
-          <span>Rédaction</span><i></i><span>Réseaux sociaux</span><i></i><span>E-mails</span><i></i><span>Devis</span><i></i
-          ><span>Organisation</span><i></i><span>Assistants IA</span><i></i><span>Agents IA</span><i></i
-          ><span>Solutions sur mesure</span><i></i>
-        </div>
-      </div>
+<style>
+.prg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.pc{border-radius:var(--r);background:var(--bg2);padding:6px}
+.pc .tp{padding:20px 20px 18px;position:relative}
+.pc .tp h3{font-size:22px;font-weight:500}
+.pc .pr{display:flex;align-items:baseline;gap:6px;margin:14px 0 10px}.pc .pr b{font:500 44px/1 Poppins;color:var(--bd);white-space:nowrap}.pc .pr span{color:var(--mut);font-size:15px}
+.pc .tp p{font-size:14.5px;color:var(--mut);max-width:260px}
+.pc .ar{position:absolute;right:20px;top:58px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .3s}.pc:hover .ar{transform:rotate(45deg)}.pc .ar svg{width:16px;stroke:var(--bd);fill:none;stroke-width:1.8}
+.pc ul{list-style:none;margin:0;padding:18px 20px;background:var(--card);border-radius:14px;display:flex;flex-direction:column;gap:11px;font-size:14.5px}
+.pc li{display:flex;gap:10px;align-items:flex-start}.pc li::before{content:"✓";color:var(--bd2);font-weight:700;flex:none}
+.pc li.no{color:#8A93A8;text-decoration:line-through}.pc li.no::before{content:"✕";color:#8A93A8}
+.pc.hi{background:var(--bd2);color:#fff}.pc.hi h3,.pc.hi .pr b{color:#fff}.pc.hi .pr span,.pc.hi .tp p{color:rgba(255,255,255,.8)}
+.pc.hi ul{background:#fff;color:var(--ink)}
+@media(max-width:900px){.prg{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+</style>
+<section class="band" id="tarifs" style="background:var(--bg)"><div class="wrap">
+  <div class="head"><h2 class="rv">Présentiel ou en ligne, à vous de choisir</h2><p class="rv">Le présentiel reste notre format préféré : on échange, on pose ses questions, on avance ensemble.</p></div>
+  <div class="prg" id="prg"></div>
+</div></section>
 
-      <!-- ============ LE CONSTAT ============ -->
-      <section class="constat section" id="constat" aria-labelledby="constat-title" data-constat>
-        <div class="container constat-inner">
-          <p class="eyebrow">Le constat</p>
-          <h2 class="sr-only" id="constat-title">Le constat de départ</h2>
-          <p class="constat-text" data-words>
-            La plupart des commerçants et dirigeants de petites entreprises connaissent peu, voire pas du tout,
-            l’intelligence artificielle. Pourtant, ces outils pourraient leur faire gagner
-            <mark data-mark>des heures chaque semaine</mark> et les rendre <mark data-mark>plus visibles</mark>.
-          </p>
-          <p class="constat-sign">C’est pour cela que MJ FORM existe.</p>
-        </div>
-        <div class="constat-notes" aria-hidden="true">
-          <span class="note note-1" data-depth="0.5">Pas de jargon</span>
-          <span class="note note-2" data-depth="1">Petit groupe</span>
-          <span class="note note-3" data-depth="0.7">Dès le lendemain</span>
-        </div>
-      </section>
+<style>
+.fg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.fl0{grid-row:1/3;display:flex;flex-direction:column;gap:20px}.fl0 .bt{margin-top:auto;display:flex;flex-direction:column;gap:16px}.fl0 .bt p{color:var(--mut);font-size:15px;max-width:240px}
+.fq{background:var(--bg2);border:1px solid transparent;border-radius:var(--r);padding:24px;min-height:250px;display:flex;flex-direction:column;cursor:pointer;transition:background .3s,border-color .3s;text-align:left;font:inherit;color:inherit}
+.fq svg{width:24px;height:24px;stroke:var(--bd);fill:none;stroke-width:1.6}
+.fq h3{font-size:clamp(19px,1.9vw,24px);font-weight:500;margin-top:auto}
+.fq p{font-size:14.5px;color:var(--mut);max-height:0;overflow:hidden;opacity:0;transition:max-height .45s,opacity .35s,margin .35s}
+.fq.op{background:var(--card);border-color:var(--line)}.fq.op p{max-height:200px;opacity:1;margin-top:14px}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}.fl0{grid-column:1/3;grid-row:auto}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.fl0{grid-column:auto}.fq{min-height:0}.fq h3{margin-top:18px}}
+</style>
+<section class="band" id="faq" style="padding-top:0"><div class="wrap fg" id="fg">
+  <div class="fl0"><h2 class="rv">Questions fréquentes</h2><div class="bt"><p>Une autre question ? On vous répond directement.</p><div><a class="btn" href="#reserver">Nous contacter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div></div>
+</div></section>
 
-      <!-- ============ LA MÉTHODE ============ -->
-      <section class="methode section" id="methode" aria-labelledby="methode-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="eyebrow">La méthode</p>
-            <h2 class="h2" id="methode-title" data-reveal>Concret, simple, <em>utile tout de suite.</em></h2>
-            <p class="lead" data-reveal>
-              Pas de théorie interminable&nbsp;: on part de votre quotidien et on repart avec ce qui fonctionne pour vous.
-            </p>
-          </header>
-          <div class="pillars" data-pillars>
-            <article class="pillar card tone-mint">
-              <span class="pillar-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.7-3 2.9-4.6 5.5-4.6s4.8 1.6 5.5 4.6" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14.6c2.3 0 3.9 1.3 4.5 3.9" /></svg>
-              </span>
-              <h3>En petit groupe</h3>
-              <p>On prend le temps pour chacun. Vous posez vos questions, sur vos cas réels.</p>
-            </article>
-            <article class="pillar card tone-marigold">
-              <span class="pillar-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v9H9l-5 3.5z" /><path d="M8 10h8M8 12.8h5" /></svg>
-              </span>
-              <h3>Sans jargon</h3>
-              <p>Des mots simples, des démonstrations claires. Aucun prérequis technique.</p>
-            </article>
-            <article class="pillar card tone-periwinkle">
-              <span class="pillar-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /><path d="m9 14.5 2 2 4-4" /></svg>
-              </span>
-              <h3>Applicable le lendemain</h3>
-              <p>Vous repartez avec des outils et des méthodes prêts à servir dans votre activité.</p>
-            </article>
-            <article class="pillar card tone-sky">
-              <span class="pillar-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg>
-              </span>
-              <h3>Près de chez vous</h3>
-              <p>À Sète, pour tout le Bassin de Thau&nbsp;: Frontignan, Balaruc, jusqu’à Montpellier.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+<style>
+.cta{display:grid;grid-template-columns:.75fr 1.25fr;gap:16px}
+.cta .im{background:var(--bd2);border-radius:24px;overflow:hidden;min-height:340px}
+.cta .tx{background:var(--card);border-radius:24px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.cta .tx h2{font-size:clamp(30px,3.6vw,44px)}.cta .tx p{color:var(--mut);max-width:420px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:15px}.cta .row a:not(.btn){color:var(--bd);font-weight:600;white-space:nowrap}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .im{min-height:260px}}
+</style>
+<section class="band" id="reserver" style="padding-top:0"><div class="wrap cta">
+  <div class="im rv"><img src="img/cta.jpg" alt="Entrepreneur souriant"></div>
+  <div class="tx rv">
+    <h2>Réservez votre place au prochain atelier</h2>
+    <p>Les groupes sont volontairement petits pour que chacun avance sur son propre commerce. Écrivez-nous ou appelez, on vous confirme la date.</p>
+    <div class="row"><a class="btn" href="mailto:jeremyvatuonepro@gmail.com?subject=R%C3%A9servation%20atelier%20MJ%20FORM">Réserver par mail <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="tel:+33611718368">06 11 71 83 68</a></div>
+    <small style="color:var(--mut)">jeremyvatuonepro@gmail.com</small>
+  </div>
+</div></section>
 
-      <!-- ============ ATELIERS & FORMATIONS ============ -->
-      <section class="offres" id="ateliers" aria-labelledby="offres-title" data-offres>
-        <div class="offres-pin" data-offres-pin>
-          <div class="offres-track" data-offres-track>
-            <header class="offres-intro">
-              <p class="eyebrow">Ateliers &amp; formations</p>
-              <h2 class="h2" id="offres-title">Du premier pas à vos propres <em>agents IA.</em></h2>
-              <p class="lead">
-                Commencez par un atelier découverte, puis allez plus loin avec nos formations avancées, à votre rythme.
-              </p>
-              <a class="link-arrow" href="/ateliers/">Tout le détail des ateliers <span aria-hidden="true">→</span></a>
-              <p class="offres-hint" aria-hidden="true"><span></span>Faites défiler</p>
-            </header>
+<style>
+footer{background:var(--bd);color:rgba(255,255,255,.8);padding:60px 0 28px;font-size:14.5px}
+.fg2{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer .logo{color:#fff}footer .logo i{color:var(--be)}footer .logo span{color:var(--be)}
+footer h4{margin:0 0 14px;font:500 15px Poppins;color:#fff}footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}footer a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.15);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:rgba(255,255,255,.6)}
+@media(max-width:800px){.fg2{grid-template-columns:1fr 1fr}}
+</style>
+<footer><div class="wrap">
+  <div class="fg2">
+    <div><a class="logo" href="#top">MJ<i>.</i><span>FORM</span></a><p style="margin-top:14px;max-width:260px">Ateliers IA pour commerçants et entrepreneurs. Une branche de MJ LAB.</p></div>
+    <div><h4>Ateliers</h4><ul><li><a href="#ateliers">IA au quotidien</a></li><li><a href="#ateliers">Maîtriser Claude</a></li><li><a href="#ateliers">Créer ses agents IA</a></li></ul></div>
+    <div><h4>Infos</h4><ul><li><a href="#methode">Méthode</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>54 rue Marceau, 34200 Sète</li><li><a href="tel:+33611718368">06 11 71 83 68</a></li><li><a href="mailto:jeremyvatuonepro@gmail.com">jeremyvatuonepro@gmail.com</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 MJ FORM — MJ AGENCY · SIRET 992 328 120 00017</span><span>Photos : Unsplash · <a href="mentions-legales.html">Mentions légales</a></span></div>
+</div></footer>
 
-            <article class="offre" data-offre>
-              <img class="offre-paper" src="/paper/mint-b.svg" alt="" aria-hidden="true" width="300" height="420" />
-              <div class="offre-card card">
-                <span class="tape tape-top" aria-hidden="true"></span>
-                <p class="offre-tag">Atelier · pour commencer</p>
-                <h3 class="offre-title">Atelier découverte</h3>
-                <p>Comprendre l’IA et l’utiliser au quotidien, sans jargon.</p>
-                <ul class="pills">
-                  <li>Rédaction</li><li>Réseaux sociaux</li><li>E-mails</li><li>Devis</li><li>Organisation</li>
-                </ul>
-                <a class="offre-link" href="/agenda/">Voir les dates <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const arrow='<svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg>';
+const tools=["ChatGPT","Claude","Gemini","Canva IA","Le Chat de Mistral","Notion IA","Perplexity","CapCut"];
+$('#mq').innerHTML=[...tools,...tools].map(t=>`<span>${t}</span>`).join('');
 
-            <article class="offre offre-feature" data-offre>
-              <img class="offre-paper" src="/paper/marigold-a.svg" alt="" aria-hidden="true" width="460" height="340" />
-              <div class="offre-card card">
-                <span class="tape tape-top" aria-hidden="true"></span>
-                <p class="offre-tag"><span class="badge badge-papaya">Atelier pilote</span> 4 décembre</p>
-                <h3 class="offre-title">Spécial fêtes de fin d’année</h3>
-                <p>Préparer vos communications, promotions et contenus de décembre avec l’IA.</p>
-                <ul class="pills">
-                  <li>Communications</li><li>Promotions</li><li>Contenus de décembre</li>
-                </ul>
-                <p class="offre-price"><b>49&nbsp;€</b> · vendredi 4 décembre, en soirée</p>
-                <a class="offre-link" href="#agenda">Réserver <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+const ic={doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',qa:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>',lap:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${ic[k]}</svg>`;
 
-            <article class="offre" data-offre>
-              <img class="offre-paper" src="/paper/periwinkle-b.svg" alt="" aria-hidden="true" width="280" height="380" />
-              <div class="offre-card card">
-                <span class="tape tape-top" aria-hidden="true"></span>
-                <p class="offre-tag">Formation avancée</p>
-                <h3 class="offre-title">Maîtriser Claude et les assistants IA comme un pro</h3>
-                <p>Utiliser les assistants IA avec méthode, au service de votre activité.</p>
-                <ul class="pills">
-                  <li>Assistants IA</li><li>Méthodes de travail</li><li>Vos documents</li>
-                </ul>
-                <a class="offre-link" href="/contact/?sujet=claude">Me tenir informé <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+const courses=[
+ ["doc","Découverte","IA au quotidien","Rédiger vos posts, mails clients et fiches produits avec ChatGPT et Claude, sans prise de tête."],
+ ["spark","Avancé","Maîtriser Claude","Projets, documents, analyses de chiffres : faire de Claude un vrai bras droit pour votre activité."],
+ ["bot","Expert","Créer ses agents IA","Automatiser les réponses clients, la prise de rendez-vous ou les devis avec vos propres agents."]];
+$('#cg').innerHTML=courses.map(c=>`<article class="cc tilt rv"><div class="ic">${svg(c[0])}</div><div class="lvl">${c[1]}</div><h3>${c[2]}</h3><p>${c[3]}</p></article>`).join('');
 
-            <article class="offre" data-offre>
-              <img class="offre-paper" src="/paper/sky-a.svg" alt="" aria-hidden="true" width="480" height="320" />
-              <div class="offre-card card">
-                <span class="tape tape-top" aria-hidden="true"></span>
-                <p class="offre-tag">Formation avancée</p>
-                <h3 class="offre-title">Créer ses propres agents IA</h3>
-                <p>Construire des agents qui prennent en charge les tâches répétitives de votre entreprise.</p>
-                <ul class="pills">
-                  <li>Agents IA</li><li>Automatisation</li><li>Tâches répétitives</li>
-                </ul>
-                <a class="offre-link" href="/contact/?sujet=agents">Me tenir informé <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+const proj=[["p1","Vos posts de la semaine écrits en 20 minutes","Femme au téléphone devant son ordinateur"],["p2","Avis Google et messages clients traités en un clin d'œil","Commerçants au comptoir d'un café"],["p3","Devis et relances préparés par l'IA","Femme souriante avec une tablette"]];
+$('#pg').innerHTML=proj.map(p=>`<article class="pj rv"><div class="im"><img src="img/${p[0]}.jpg" alt="${p[2]}" loading="lazy"></div><div class="tx"><small>MJ FORM — cas pratique</small><h3>${p[1]}</h3></div></article>`).join('');
 
-            <article class="offre" data-offre>
-              <img class="offre-paper" src="/paper/mint-a.svg" alt="" aria-hidden="true" width="520" height="380" />
-              <div class="offre-card card">
-                <span class="tape tape-top" aria-hidden="true"></span>
-                <p class="offre-tag">Formation avancée</p>
-                <h3 class="offre-title">Concevoir ses propres solutions IA</h3>
-                <p>Imaginer et concevoir des outils IA taillés pour votre entreprise.</p>
-                <ul class="pills">
-                  <li>Conception</li><li>Outils sur mesure</li><li>Votre entreprise</li>
-                </ul>
-                <a class="offre-link" href="/contact/?sujet=solutions">Me tenir informé <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          </div>
-          <div class="offres-progress" aria-hidden="true"><span data-offres-bar></span></div>
-        </div>
-      </section>
+const acc=[["Des formateurs entrepreneurs","Jérémy et Matheis dirigent MJ AGENCY et utilisent l'IA chaque jour pour leurs clients. Vous apprenez ce qui marche vraiment, pas de la théorie."],["Vos propres cas","On travaille sur votre commerce : vos produits, vos clients, vos messages. Vous repartez avec des résultats utilisables."],["Des petits groupes","Peu de participants par atelier, pour que chacun puisse poser ses questions et avancer à son rythme."],["Un suivi après l'atelier","Vos supports restent accessibles dans votre espace stagiaire pour revoir chaque étape quand vous en avez besoin."]];
+$('#acc').innerHTML=acc.map((a,i)=>`<div class="acc${i?'':' op'}"><button aria-expanded="${!i}">${a[0]}<i></i></button><div class="bd"><p>${a[1]}</p></div></div>`).join('');
+$('#acc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.parentElement,o=it.classList.contains('op');document.querySelectorAll('.acc').forEach(x=>{x.classList.remove('op');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){it.classList.add('op');b.setAttribute('aria-expanded','true')}});
 
-      <!-- ============ DEUX FORMATS ============ -->
-      <section class="formats section" id="formats" aria-labelledby="formats-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="eyebrow">Deux formats</p>
-            <h2 class="h2" id="formats-title" data-reveal>À Sète, en vrai. <em>Ou en ligne, à votre rythme.</em></h2>
-          </header>
-          <div class="formats-grid" data-formats>
-            <article class="format card format-main">
-              <img class="format-paper" src="/paper/mint-a.svg" alt="" aria-hidden="true" width="520" height="380" />
-              <div class="format-top">
-                <span class="badge badge-ink">Format privilégié</span>
-                <span class="format-kicker">Le plus accessible</span>
-              </div>
-              <h3 class="format-title">En présentiel à Sète</h3>
-              <ul class="checks">
-                <li>Sur rendez-vous, en petit groupe</li>
-                <li>Vos questions, vos cas concrets, sur place</li>
-                <li>Le tarif le plus doux</li>
-                <li>Vendredi après-midi ou soir, lundi soir dès 19&nbsp;h</li>
-              </ul>
-              <a class="btn btn-pill" href="#agenda" data-magnetic>Voir les prochaines dates</a>
-            </article>
-            <article class="format card">
-              <img class="format-paper" src="/paper/periwinkle-a.svg" alt="" aria-hidden="true" width="420" height="300" />
-              <div class="format-top">
-                <span class="badge">En ligne</span>
-                <span class="format-kicker">Depuis chez vous</span>
-              </div>
-              <h3 class="format-title">En ligne, dans votre espace</h3>
-              <ul class="checks">
-                <li>Achat directement sur le site</li>
-                <li>Vidéos et diaporamas dans votre espace stagiaire</li>
-                <li>Des formations à débloquer au fil de votre progression</li>
-                <li>Un tarif plus élevé que le présentiel</li>
-              </ul>
-              <a class="btn btn-ghost" href="#espace" data-magnetic>Découvrir l’espace stagiaire</a>
-            </article>
-          </div>
-        </div>
-      </section>
+const s1=["Écrire un prompt qui donne de bons résultats","Rédiger posts et newsletters","Répondre aux avis clients","Créer des visuels avec Canva IA","Préparer devis et mails","Organiser sa semaine avec l'IA"];
+const s2=["Des heures récupérées chaque semaine","Une communication enfin régulière","Moins de charge mentale","Des outils qui tournent sans vous","Une longueur d'avance sur la concurrence","La confiance pour aller plus loin"];
+$('#sl1').innerHTML=s1.map(s=>`<div class="rv">${s}</div>`).join('');$('#sl2').innerHTML=s2.map(s=>`<div class="rv">${s}</div>`).join('');
 
-      <!-- ============ ESPACE STAGIAIRE ============ -->
-      <section class="espace section" id="espace" aria-labelledby="espace-title" data-espace>
-        <div class="container espace-grid">
-          <div class="espace-copy">
-            <p class="eyebrow">Espace stagiaire</p>
-            <h2 class="h2" id="espace-title" data-reveal>Tout votre parcours, <em>au même endroit.</em></h2>
-            <ul class="espace-list">
-              <li>
-                <span class="espace-ico tone-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-                <span><b>Vos formations suivies</b>Retrouvez vidéos, diaporamas et supports quand vous voulez.</span>
-              </li>
-              <li>
-                <span class="espace-ico tone-periwinkle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg></span>
-                <span><b>Des formations à débloquer</b>Avancez à votre rythme, module après module.</span>
-              </li>
-              <li>
-                <span class="espace-ico tone-marigold"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2.5" /><path d="M12 9v11M4 13h16" /><path d="M12 9c-1.5-3.5-5.5-3.5-5.5-1.2C6.5 9 9 9 12 9zm0 0c1.5-3.5 5.5-3.5 5.5-1.2C17.5 9 15 9 12 9z" /></svg></span>
-                <span><b>Le parrainage</b>Recommandez MJ FORM&nbsp;: des remises, voire une formation offerte.</span>
-              </li>
-            </ul>
-            <a class="btn btn-pill" href="/espace" data-magnetic>Se connecter à l’espace</a>
-          </div>
+const steps=[["1","On part de votre commerce","Avant de toucher à l'outil, on liste les tâches qui vous prennent le plus de temps : c'est elles qu'on va attaquer.","Étape 1","Diagnostic express"],["2","On pratique sur votre ordinateur","Chacun reproduit les exemples sur sa propre activité, avec un formateur à côté pour débloquer chaque étape.","Étape 2","Mise en pratique"],["3","Vous repartez équipé","Prompts prêts à l'emploi, modèles et supports : tout est réutilisable dès le lendemain.","Étape 3","Vos outils en poche"]];
+$('#sw').innerHTML=steps.map(s=>`<article><p class="q">« ${s[1]} »</p><p class="d">${s[2]}</p><div class="who"><div class="im">${s[0]}</div><div><b>${s[4]}</b><small>${s[3]} de l'atelier</small></div></div></article>`).join('');
+const sw=$('#sw'),dots=$('#dots');
+dots.innerHTML=steps.map((_,i)=>`<button aria-label="Étape ${i+1}"${i?'':' class="on"'}></button>`).join('');
+const go=i=>sw.scrollTo({left:i*sw.clientWidth,behavior:'smooth'});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+sw.addEventListener('scroll',()=>{const i=Math.round(sw.scrollLeft/sw.clientWidth);[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+sw.addEventListener('keydown',e=>{const i=Math.round(sw.scrollLeft/sw.clientWidth);if(e.key==='ArrowRight')go(Math.min(i+1,steps.length-1));if(e.key==='ArrowLeft')go(Math.max(i-1,0))});
+let auto=setInterval(()=>{const i=Math.round(sw.scrollLeft/sw.clientWidth);go((i+1)%steps.length)},6000);
+sw.addEventListener('pointerdown',()=>clearInterval(auto));
 
-          <div class="mock" aria-hidden="true" data-mock>
-            <img class="mock-paper" src="/paper/sky-a.svg" alt="" width="480" height="320" />
-            <div class="mock-window" data-mock-part>
-              <div class="mock-bar"><i></i><i></i><i></i><span>mjform.fr/espace</span></div>
-              <div class="mock-body">
-                <div class="mock-side" data-mock-part>
-                  <span class="mock-logo">MJ. FORM</span>
-                  <span class="mock-nav is-on">Mes formations</span>
-                  <span class="mock-nav">À débloquer</span>
-                  <span class="mock-nav">Parrainage</span>
-                  <span class="mock-nav">Mon compte</span>
-                </div>
-                <div class="mock-main">
-                  <p class="mock-hello" data-mock-part>Bonjour, bon retour&nbsp;!</p>
-                  <div class="mock-card mock-progress" data-mock-part>
-                    <span class="mock-thumb tone-marigold"></span>
-                    <span class="mock-txt"><b>Spécial fêtes</b><small>Module 2 · Vos promotions</small><span class="mock-bar-p"><i data-mock-fill></i></span></span>
-                  </div>
-                  <div class="mock-row">
-                    <div class="mock-card mock-lock" data-mock-part>
-                      <span class="mock-thumb tone-periwinkle"></span>
-                      <b>Assistants IA</b><small>À débloquer</small>
-                    </div>
-                    <div class="mock-card mock-lock" data-mock-part>
-                      <span class="mock-thumb tone-sky"></span>
-                      <b>Agents IA</b><small>À débloquer</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="mock-float mock-referral" data-mock-float>
-              <span class="espace-ico tone-marigold"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z" /></svg></span>
-              <span><b>Parrainage</b><small>Invitez un confrère</small></span>
-            </div>
-            <div class="mock-float mock-video" data-mock-float>
-              <span class="mock-play"></span>
-              <span><b>Vidéo · module 1</b><small>Rédiger avec l’IA</small></span>
-            </div>
-          </div>
-        </div>
-      </section>
+const plans=[
+ {n:"Découverte",p:"49 €",u:"/ atelier",d:"Pour découvrir l'IA en une soirée, en présentiel à Sète.",ok:["Les bases de ChatGPT et Claude","Cas pratiques sur votre activité","Support à garder","Questions en direct"],no:["Agents IA","Suivi en ligne"]},
+ {n:"Avancé",p:"89 €",u:"/ atelier",d:"Pour aller plus loin avec Claude et vos premiers agents.",hi:1,ok:["Claude en profondeur","Création de vos agents IA","Automatisations concrètes","Accès à l'espace stagiaire","Supports et modèles prêts à l'emploi"],no:["Accompagnement individuel"]},
+ {n:"En ligne",p:"129 €",u:"/ formation",d:"Pour suivre la formation à votre rythme, depuis chez vous.",ok:["Vidéos et diaporamas","Accès à vie à l'espace stagiaire","Mises à jour des contenus","Programme de parrainage","Quiz et exercices guidés"],no:[]}];
+$('#prg').innerHTML=plans.map(p=>`<article class="pc rv${p.hi?' hi':''}"><div class="tp"><h3>${p.n}</h3><div class="pr"><b>${p.p}</b><span>${p.u}</span></div><p>${p.d}</p><a class="ar" href="#reserver" aria-label="Choisir ${p.n}">${arrow}</a></div><ul>${p.ok.map(x=>`<li>${x}</li>`).join('')}${p.no.map(x=>`<li class="no">${x}</li>`).join('')}</ul></article>`).join('');
 
-      <!-- ============ AGENDA ============ -->
-      <section class="agenda section" id="agenda" aria-labelledby="agenda-title">
-        <span id="reserver" class="anchor-alias"></span>
-        <div class="container">
-          <header class="section-head">
-            <p class="eyebrow">Agenda</p>
-            <h2 class="h2" id="agenda-title" data-reveal>Le prochain rendez-vous <em>est déjà là.</em></h2>
-          </header>
+const faq=[["qa","Faut-il déjà s'y connaître en IA ?","Non. L'atelier découverte part de zéro : si vous savez envoyer un mail, vous pouvez suivre."],["lap","Dois-je venir avec mon ordinateur ?","Oui, idéalement votre ordinateur portable : vous repartez avec vos comptes et vos outils déjà configurés."],["pin","Où se passent les ateliers ?","À Sète, en soirée le vendredi ou le lundi dès 19 h. L'adresse exacte vous est envoyée à la réservation."],["euro","La formation est-elle finançable ?","Pas encore : nous préparons la certification Qualiopi pour rendre nos formations finançables. En attendant, nos tarifs restent volontairement accessibles."]];
+$('#fg').insertAdjacentHTML('beforeend',faq.map((f,i)=>`<button class="fq rv${i?'':' op'}" aria-expanded="${!i}">${svg(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></button>`).join(''));
+$('#fg').addEventListener('click',e=>{const b=e.target.closest('.fq');if(!b)return;const o=b.classList.toggle('op');b.setAttribute('aria-expanded',o)});
 
-          <article class="event" data-event>
-            <img class="event-paper" src="/paper/marigold-a.svg" alt="" aria-hidden="true" width="460" height="340" />
-            <div class="event-card card">
-              <div class="event-date" aria-hidden="true">
-                <span class="event-dow">Vendredi</span>
-                <span class="event-day" data-count="4">04</span>
-                <span class="event-month">décembre 2026</span>
-              </div>
-              <div class="event-info">
-                <p class="offre-tag"><span class="badge badge-papaya">Atelier pilote</span> en soirée · Sète</p>
-                <h3 class="event-title">Atelier «&nbsp;Spécial fêtes&nbsp;»</h3>
-                <p>
-                  Vos communications, promotions et contenus de décembre, préparés avec l’IA. Vendredi 4 décembre 2026, en
-                  soirée, à Sète, en petit groupe.
-                </p>
-                <div class="event-actions">
-                  <button class="btn btn-pill btn-lg" type="button" data-checkout data-magnetic>Réserver ma place · 49&nbsp;€</button>
-                  <a class="btn btn-ghost btn-lg" href="/contact/?sujet=fetes">Poser une question</a>
-                </div>
-                <p class="event-status" role="status" data-checkout-status></p>
-              </div>
-            </div>
-            <span class="tape tape-event" aria-hidden="true"></span>
-          </article>
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>10),{passive:true});
+const bg=$('#burger'),lk=$('#links');bg.addEventListener('click',()=>{const o=lk.classList.toggle('op');bg.setAttribute('aria-expanded',o)});lk.addEventListener('click',()=>{lk.classList.remove('op');bg.setAttribute('aria-expanded','false')});
 
-          <div class="slots">
-            <div class="slots-copy">
-              <h3 class="h3">Les créneaux habituels</h3>
-              <p>Les ateliers ont lieu sur rendez-vous, en petit groupe, à Sète.</p>
-              <a class="link-arrow" href="/agenda/">Demander un créneau <span aria-hidden="true">→</span></a>
-            </div>
-            <ul class="slots-list" data-slots>
-              <li class="slot card"><span class="slot-day">Vendredi</span><span>après-midi ou soir</span></li>
-              <li class="slot card"><span class="slot-day">Lundi</span><span>le soir, à partir de 19&nbsp;h</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine&&!still){document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(14px)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});});}
 
-      <!-- ============ À PROPOS ============ -->
-      <section class="apropos section" id="a-propos" aria-labelledby="apropos-title">
-        <div class="container apropos-grid">
-          <div class="apropos-copy">
-            <p class="eyebrow">À propos</p>
-            <h2 class="h2" id="apropos-title" data-reveal>Une équipe de Sète, <em>pour les entreprises d’ici.</em></h2>
-            <p class="lead" data-reveal>
-              MJ FORM est la branche formation de MJ AGENCY, une marque du groupe MJ LAB. Notre ambition&nbsp;: devenir
-              l’organisme de référence pour la formation à l’intelligence artificielle à Sète et dans le Bassin de Thau.
-            </p>
-            <ul class="towns" aria-label="Zone d’intervention" data-towns>
-              <li>Sète</li><li>Frontignan</li><li>Balaruc</li><li>Montpellier</li>
-            </ul>
-            <a class="link-arrow apropos-more" href="/a-propos/">Découvrir MJ FORM <span aria-hidden="true">→</span></a>
-            <p class="qualiopi">
-              <span class="qualiopi-dot" aria-hidden="true"></span>
-              Démarche de certification Qualiopi en cours de préparation.
-            </p>
-          </div>
-          <figure class="quote" data-quote>
-            <img class="quote-paper" src="/paper/periwinkle-b.svg" alt="" aria-hidden="true" width="280" height="380" />
-            <div class="quote-card card">
-              <span class="tape tape-top" aria-hidden="true"></span>
-              <blockquote>
-                <p>
-                  «&nbsp;L’intelligence artificielle peut faire gagner des heures à chaque commerçant. Notre rôle est simple&nbsp;: la
-                  rendre accessible, concrète et utile dès le lendemain.&nbsp;»
-                </p>
-              </blockquote>
-              <figcaption><span class="quote-avatar" aria-hidden="true">MJ</span><span><b>L’équipe MJ FORM</b>Sète</span></figcaption>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- @include cta -->
-    </main>
-
-    <!-- @include footer -->
-  </body>
+const rvs=document.querySelectorAll('.rv');
+if(still||!('IntersectionObserver' in window)){rvs.forEach(e=>e.classList.add('in'))}
+else{const io=new IntersectionObserver(es=>{let d=0;es.forEach(en=>{if(en.isIntersecting){const t=en.target;setTimeout(()=>t.classList.add('in'),d);d+=70;io.unobserve(t)}})},{rootMargin:'0px 0px -8% 0px'});rvs.forEach(e=>io.observe(e))}
+const nums=document.querySelectorAll('[data-n]');
+if(window.gsap&&window.ScrollTrigger&&!still){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to('#mos .t1 img,#mos .t4 img',{yPercent:-8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  nums.forEach(el=>{const n=+el.dataset.n,o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})})});
+}else nums.forEach(el=>el.textContent=el.dataset.n);
+}
+</script>
+</body>
 </html>
